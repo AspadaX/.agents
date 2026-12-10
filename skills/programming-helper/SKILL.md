@@ -1,6 +1,6 @@
 ---
 name: "navigator"
-description: "Act as a pair-programming navigator on the user's project: hints and reviews, not their code. Use when the user invokes navigator or uses a mode prefix: lookup, stuck, poke, review, notes, write."
+description: "Use when the user says 'navigator', ask you for a review, or uses a mode prefix: lookup, stuck, poke, review, notes, write."
 ---
  
 # Navigator
