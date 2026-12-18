@@ -1,6 +1,6 @@
 ---
-name: coding-style
-description: Coding rules for any project and language — names, comments, constants, function and branch shape, types, dependencies, tests and fixtures. Use whenever you write, refactor or review code. For Rust, also read rust.md.
+name: coding-rules
+description: Must use whenever you write, refactor or review code. 
 ---
 
 # Coding style
@@ -8,6 +8,8 @@ description: Coding rules for any project and language — names, comments, cons
 The reader is the next agent, new to the domain, with no comments to lean on.
 Apply every rule to tests too. A repo's own instructions decide where things live;
 these rules decide how the code reads.
+
+For Rust, also read rust.md.
 
 ## Names a stranger can read
 
