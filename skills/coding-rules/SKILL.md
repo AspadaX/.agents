@@ -99,6 +99,11 @@ Right: match instance_role(row, heartbeat) {
   redesign the boundary.
 - Never cut validation at trust boundaries, error handling that prevents data loss,
   or security checks to shrink a diff.
+- Parse, don't validate: convert untrusted input at the boundary into a typed
+  value that makes invalid states unrepresentable instead of re-checking raw
+  strings deeper in the call stack.
+- Enforce dependency direction with tooling (`import-linter` contracts in Python,
+  workspace crate dependencies in Rust) so lower layers cannot import higher ones.
 
 ### Errors
 
