@@ -59,4 +59,4 @@ tests/
 - No `.unwrap()` in non-test code; use `.expect("...")` only for invariants whose
   failure is a bug.
 - Override lints with `#[expect(lint_name, reason = "...")]` instead of `#[allow]`,
-  so dead overrides fail when the lint no longer triggers.
+  so dead overrides warn when the lint no longer triggers.
