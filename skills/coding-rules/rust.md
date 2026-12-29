@@ -51,3 +51,12 @@ tests/
 
 - Templates compiled in: `include_str!("../tests/data/report.json")` or into a
   constant in `constant.rs`. Test-time data: read from `tests/data/`.
+
+## Errors and lints
+
+- Library crates define structured error types (`thiserror`) and convert via `From`;
+  binary entry points may use `anyhow` with context.
+- No `.unwrap()` in non-test code; use `.expect("...")` only for invariants whose
+  failure is a bug.
+- Override lints with `#[expect(lint_name, reason = "...")]` instead of `#[allow]`,
+  so dead overrides fail when the lint no longer triggers.

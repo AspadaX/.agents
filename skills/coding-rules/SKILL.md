@@ -20,10 +20,13 @@ For Rust, also read rust.md.
 
 ## Comments say what a construct is for
 
-- A doc comment on a type, function, constant or field states its purpose in one or
-  two sentences. It doesn't restate the body or list its steps.
+- A doc comment on a type, function, constant or field states its purpose, interface
+  contract, or invariant in one or two sentences. It doesn't restate the body or
+  list its steps.
 - A `//` comment inside a body gives a reason the code can't show: why a branch
   exists, why a library wasn't used.
+- Mark a deliberate shortcut with `shortcut: <the limit>, <when to upgrade>` and
+  track it in a `pending` issue.
 
 ```text
 Wrong: Looks up the lease, checks whether the instance is current, and if it is,
@@ -60,8 +63,9 @@ Rules:
 - Don't nest items: no type, function, constant or import declared inside a function
   or another item. Declare it at module level, private if nothing else needs it.
 - Keep functions small. If one grows past a screen or needs nested state or branches,
-  extract module-level helpers or a small state type. The entry function shows the
-  flow at a glance.
+  extract module-level helpers or a small state type so the entry function shows the
+  flow at a glance — but extract a helper only when its name states an abstraction
+  the call site doesn't, not to bounce the reader through one-line indirections.
 
 ## Flat branches
 
@@ -78,11 +82,28 @@ Right: match instance_role(row, heartbeat) {
        }
 ```
 
-## No pass-through types
+## Design for low complexity
 
-Don't add a type that only wraps or forwards to an existing object. Pass the existing
-object. A new type must add something: an invariant, an index, validation, or a
-narrower interface that a test or second implementation uses.
+- Prefer deep modules: small, caller-centered interfaces that hide volatile
+  decisions, representations, storage, protocol details, and edge handling inside
+  one owning module.
+- Don't add a type, wrapper, layer, flag, or helper that only forwards or passes
+  state through. Every new abstraction must earn its keep by hiding real complexity
+  from callers or enforcing an invariant, index, validation, or narrower interface.
+- Keep shared knowledge together; split only at independently understandable
+  boundaries. When one change spreads across many files, fix ownership instead of
+  adding special cases.
+- Treat hard naming, long explanatory comments, or call-order traps as signals to
+  redesign the boundary.
+- Never cut validation at trust boundaries, error handling that prevents data loss,
+  or security checks to shrink a diff.
+
+## Errors
+
+- No silent fallbacks and no swallowed errors: either handle the failure, propagate
+  it with context naming what failed, or fail fast.
+- Don't panic or unwrap on fallible input or I/O in production code. Reserve panics
+  and `expect` (with a message) for programming bugs that cannot happen.
 
 ## Reuse before writing
 
@@ -116,6 +137,8 @@ package. Write your own only for a reason you can state in the PR.
 - Put side effects (processes, network, containers, clock, filesystem roots) behind an
   interface the caller passes in, so tests reach failure paths — timeouts, crashes,
   retries — with a fake.
+- No tautological tests: test observable behaviour and invariants, not constants or
+  values restated from the implementation.
 - Enforce the layout in CI: fail if test-only code appears under the source directory.
 
 ## Fixtures come from real output
